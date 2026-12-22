@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://*.supabase.co http://localhost:54321 http://127.0.0.1:54321; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>a10d · classroom screen</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="page.js"></script>
+  </head>
+  <body>
+    <!-- Pairing: the code is masked so the projector never shows it. -->
+    <main id="pair" hidden>
+      <h1>a10d classroom screen</h1>
+      <p class="lead">On your phone, open the check-in and tap <b>Show on a classroom computer</b>. Then type the pairing code here.</p>
+      <form id="pair-form" autocomplete="off">
+        <label for="pair-code">Pairing code</label>
+        <input
+          id="pair-code"
+          type="password"
+          inputmode="text"
+          autocapitalize="characters"
+          spellcheck="false"
+          maxlength="7"
+          placeholder="••••••"
+          aria-describedby="pair-hint"
+          required
+        />
+        <button type="submit" id="pair-button">Connect</button>
+      </form>
+      <p id="pair-hint" class="muted">The code is hidden while you type, so it doesn’t show on the projector. It works once.</p>
+      <p id="pair-error" class="error" role="alert" hidden></p>
+    </main>
+
+    <!-- Connected: one of waiting / code / confirm / reconnecting. -->
+    <main id="show" hidden>
+      <header>
+        <span id="heading"></span>
+        <span id="closes" class="pill" hidden></span>
+      </header>
+
+      <section id="waiting" class="center" hidden>
+        <h2>No check-in open right now</h2>
+        <p class="muted">This screen updates by itself when the teacher starts one.</p>
+      </section>
+
+      <section id="confirm" class="center" hidden>
+        <h2 id="confirm-title"></h2>
+        <p class="muted big">Bluetooth must be on. No code needed.</p>
+      </section>
+
+      <section id="code-view" hidden>
+        <div class="code-column">
+          <h2 id="code-title"></h2>
+          <div id="code" class="code" aria-live="polite"></div>
+          <div class="bar"><div id="bar-fill"></div></div>
+          <p class="muted">New code every 30 seconds · or scan the QR with the a10d app</p>
+        </div>
+        <div id="qr" class="qr" aria-label="QR code for check-in"></div>
+      </section>
+
+      <section id="reconnecting" class="center" hidden>
+        <h2>Reconnecting…</h2>
+        <p class="muted">The code will come back as soon as this computer reaches a10d.</p>
+      </section>
+
+      <footer>
+        <span id="connection" class="muted"></span>
+        <span>
+          <button type="button" id="fullscreen" class="link">Full screen</button>
+          <button type="button" id="disconnect" class="link">Disconnect</button>
+        </span>
+      </footer>
+    </main>
+  </body>
+</html>
